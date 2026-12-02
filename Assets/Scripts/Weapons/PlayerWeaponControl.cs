@@ -28,8 +28,10 @@ public class PlayerWeaponControl : NetworkBehaviour
             if(_CurrentWeapon.AmmunitionIsOver())
             {
                 // Despawn Object.
-
-                
+                Runner.Despawn(_CurrentWeapon.Object);
+                _CurrentWeapon = null;
+                DefaultWeapon.gameObject.SetActive(true);
+            
             }
             return;
         }
@@ -41,5 +43,7 @@ public class PlayerWeaponControl : NetworkBehaviour
     public void GetWeapon(Weapon newWeapon)
     {
         _CurrentWeapon = newWeapon;
+        newWeapon.gameObject.transform.parent = SocketWeapon.transform;
+        DefaultWeapon.gameObject.SetActive(false);
     }
 }

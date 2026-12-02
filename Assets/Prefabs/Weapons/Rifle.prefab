@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2143825220113137574}
   - component: {fileID: 4222456536303694377}
+  - component: {fileID: 4009373295381665683}
   m_Layer: 0
   m_Name: Rifle
   m_TagString: Untagged
@@ -48,6 +49,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _WeaponInfo: {fileID: 11400000, guid: f1344c3b04c7a7c47a87d792b801b34e, type: 2}
   _BulletSpawn: {fileID: 599178072873569215}
+--- !u!114 &4009373295381665683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 385427901872339649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SortKey: 4096015769
+  ObjectInterest: 1
+  Flags: 262145
+  NestedObjects: []
+  NetworkedBehaviours:
+  - {fileID: 4222456536303694377}
 --- !u!1 &7332027934831325586
 GameObject:
   m_ObjectHideFlags: 0

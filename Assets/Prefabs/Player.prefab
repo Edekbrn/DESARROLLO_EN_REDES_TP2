@@ -62,7 +62,8 @@ MonoBehaviour:
   SortKey: 3312527802
   ObjectInterest: 1
   Flags: 262145
-  NestedObjects: []
+  NestedObjects:
+  - {fileID: 3964133105787550069}
   NetworkedBehaviours:
   - {fileID: 248222016721515255}
   - {fileID: 6147272763577156872}
@@ -75,7 +76,6 @@ MonoBehaviour:
   - {fileID: 878148054176461761}
   - {fileID: 421198781106763437}
   - {fileID: 8437408921048194001}
-  - {fileID: 4196901934081514703}
 --- !u!114 &248222016721515255
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -360,6 +360,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4261114557946813560}
     m_Modifications:
+    - target: {fileID: 238862336572612813, guid: 3b427eb865f0fb8449497b4214e9a215, type: 3}
+      propertyPath: SortKey
+      value: 3888909970
+      objectReference: {fileID: 0}
     - target: {fileID: 385427901872339649, guid: 3b427eb865f0fb8449497b4214e9a215, type: 3}
       propertyPath: m_Name
       value: Rifle
@@ -420,6 +424,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -10.403
       objectReference: {fileID: 0}
+    - target: {fileID: 4009373295381665683, guid: 3b427eb865f0fb8449497b4214e9a215, type: 3}
+      propertyPath: SortKey
+      value: 1723311194
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -430,6 +438,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2143825220113137574, guid: 3b427eb865f0fb8449497b4214e9a215, type: 3}
   m_PrefabInstance: {fileID: 47087459753553638}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3964133105787550069 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4009373295381665683, guid: 3b427eb865f0fb8449497b4214e9a215, type: 3}
+  m_PrefabInstance: {fileID: 47087459753553638}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &4196901934081514703 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4222456536303694377, guid: 3b427eb865f0fb8449497b4214e9a215, type: 3}
