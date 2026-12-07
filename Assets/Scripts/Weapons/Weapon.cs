@@ -9,6 +9,10 @@ public class Weapon : NetworkBehaviour
     [SerializeField] WeaponsScriptable _WeaponInfo;
     [SerializeField] Transform _BulletSpawn;
 
+    public Vector3 HandPosition;   
+    public Vector3 HandEuler;
+    public float Scale;      
+
     int _CurrentAmmunition = 2;
 
     float _CurrentTime;
