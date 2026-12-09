@@ -80,6 +80,22 @@ public class LifeHandler : NetworkBehaviour
         StartCoroutine(Server_ResurrectCooldown());
     }
 
+    public void HealLife(byte Heal1)
+    {
+        var NewValue = Heal1 + CurrentLife;
+
+        if(NewValue >= MAX_LIFE)
+        {
+            CurrentLife = MAX_LIFE;
+            // actualizar ui
+            return;
+        }
+
+        CurrentLife += Heal1;
+    }
+
+    public bool IsInMaxHealth() => CurrentLife >= MAX_LIFE;  
+
     IEnumerator Server_ResurrectCooldown()
     {
         yield return new WaitForSeconds(2);

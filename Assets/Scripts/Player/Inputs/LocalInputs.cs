@@ -17,6 +17,8 @@ public class LocalInputs : MonoBehaviour
     bool _isFirePressed;
     bool _isgranade;
 
+
+
     void Start()
     {
         _inputData = new NetworkInputData();
@@ -34,6 +36,8 @@ public class LocalInputs : MonoBehaviour
         {
             _isgranade = true;
         }
+
+        
 
         //_isFirePressed |= Input.GetKeyDown(KeyCode.Space);
         
@@ -58,6 +62,10 @@ public class LocalInputs : MonoBehaviour
         _isJumpPressed = false;
 
         _inputData.MousePosition = _MouseInput;
+
+        _inputData.GranadeButton.Set(MyButtons.Granade, Input.GetKey(KeyCode.G));
+
+        
 
         return _inputData;
     }

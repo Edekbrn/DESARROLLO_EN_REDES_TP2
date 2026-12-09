@@ -191,7 +191,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 80
+  m_Constraints: 88
   m_CollisionDetection: 0
 --- !u!114 &-2035125306005067427
 MonoBehaviour:
@@ -249,6 +249,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _dmg: 40
   _cooldownd: 3
+  _cooldownDestroy: 4
   Fuerza: 15
   _explosionColl: {fileID: 7053012640551513758}
 --- !u!114 &3036549612787001502

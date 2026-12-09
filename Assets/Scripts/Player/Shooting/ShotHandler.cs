@@ -3,14 +3,15 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Fusion.Addons.Physics;
 
 public class ShotHandler : NetworkBehaviour
 {
-    [SerializeField] NetworkPrefabRef _bulletPrefab;
+    //[SerializeField] NetworkPrefabRef _bulletPrefab;
     [SerializeField] NetworkPrefabRef _granadePrefab;
 
     [SerializeField] Transform _granadeSpawnTransform;
-    [SerializeField] Transform _bulletSpawnTransform;
+    //[SerializeField] Transform _bulletSpawnTransform;
 
     public event Action ThrowGranadeA = delegate { };
 
@@ -19,28 +20,38 @@ public class ShotHandler : NetworkBehaviour
     {
         if (!HasStateAuthority) return;
 
-        SpawnBullet();
+        //SpawnBullet();
 
         //RaycastBullet();
 
         OnShot();
     }
 
-    public void ThrowGranade()
+    public void ThrowGranade(Vector3 aimpoint, float Strength)
     {
         if (!HasStateAuthority) return;
-        granade();
+        granade(aimpoint, Strength);
         ThrowGranadeA();
     }
-
+    /*
     void SpawnBullet()
     {
         Runner.Spawn(_bulletPrefab, _bulletSpawnTransform.position, _bulletSpawnTransform.rotation);
     }
+    */
 
-    void granade()
+    void granade(Vector3 aimpoint, float Strength)
     {
-        Runner.Spawn(_granadePrefab, _granadeSpawnTransform.position, _granadeSpawnTransform.rotation);
+
+        Vector3 dir = aimpoint - _granadeSpawnTransform.position;
+        dir.z = 0f;
+        dir.Normalize();
+
+        Vector3 velocity = (dir + Vector3.up * 0.4f).normalized * Strength;
+        var Granade = Runner.Spawn(_granadePrefab, _granadeSpawnTransform.position, _granadeSpawnTransform.rotation);
+
+        Granade.gameObject.GetComponent<NetworkRigidbody3D>().Rigidbody.AddForce(velocity, ForceMode.VelocityChange);
+
     }
 
     void RaycastBullet()

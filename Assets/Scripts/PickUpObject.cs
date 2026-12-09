@@ -22,6 +22,7 @@ public class PickUpObject : NetworkBehaviour
 
     public virtual void OnGrab(NetworkPlayer Player)
     {
+
         
     }
 }

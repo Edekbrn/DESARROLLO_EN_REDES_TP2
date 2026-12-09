@@ -9,6 +9,7 @@ public class PlayerWeaponControl : NetworkBehaviour
 {
     [SerializeField] Weapon DefaultWeapon;
     [SerializeField] Transform SocketWeapon;
+    [SerializeField] float PlayerRadius;
 
     Weapon _CurrentWeapon;
 
@@ -18,6 +19,7 @@ public class PlayerWeaponControl : NetworkBehaviour
 
     public void Shoot(Vector3 AimPoint)
     {
+        if(AimpointIsCloseToPlayer(AimPoint)) AimPoint = Vector3.zero;
         if(_CurrentWeapon != null)
         {
             _CurrentWeapon.Shoot(AimPoint);
@@ -36,6 +38,8 @@ public class PlayerWeaponControl : NetworkBehaviour
         DefaultWeapon.Shoot(AimPoint);
 
     }
+
+    bool AimpointIsCloseToPlayer(Vector3 AimPoint) => Vector3.Distance(transform.position, AimPoint) < PlayerRadius;
 
     public void GetWeapon(Weapon newWeapon)
     {

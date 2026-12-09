@@ -13,10 +13,17 @@ public class PlayerController : NetworkBehaviour
     ShotHandler _shotHandler;
     PlayerWeaponControl _PlayerWeapon;
     private bool _canThrowGranade = true;
+
+    [Header("Granade")]
     [SerializeField] int _cooldowndGranade = 2;
+    [SerializeField] float MaxStrength;
+    [SerializeField] float StrengthRate;
+    [Networked] NetworkButtons PreviousButtons { get; set; }
+    [Networked] float _CurrentStrength { get; set; }
+
     TickTimer _lifeTimer = TickTimer.None;
 
-        [SerializeField] Transform aimPivot; // un empty a la altura del pecho, hijo del root
+    [SerializeField] Transform aimPivot; // un empty a la altura del pecho, hijo del root
 
     [Networked] public Vector3 AimPoint { get; set; }   // nuevo
 
@@ -49,6 +56,8 @@ public class PlayerController : NetworkBehaviour
 
         
         AimPoint = inputs.MousePosition;
+
+        
                 float dirX = AimPoint.x - aimPivot.position.x;
         if (Mathf.Abs(dirX) > 0.05f)
             transform.rotation = Quaternion.Euler(0f, dirX >= 0f ? 90f : -90f, 0f);
@@ -67,16 +76,35 @@ public class PlayerController : NetworkBehaviour
         }
 
         //Granada
+        /*
         if (inputs.isgranade && _canThrowGranade)
         {
-            ThrowGranadeWithCooldown();
+            ThrowGranadeWithCooldown(AimPoint);
            // _shotHandler.ThrowGranade();
         } 
+        */
+
+
+        bool holding  = inputs.GranadeButton.IsSet(MyButtons.Granade);
+        bool released = inputs.GranadeButton.GetReleased(PreviousButtons).IsSet(MyButtons.Granade);
+
+        if (holding && _canThrowGranade)
+            _CurrentStrength += Runner.DeltaTime * StrengthRate;
+
+        if (released && _canThrowGranade)
+        {
+            if (_CurrentStrength > MaxStrength) _CurrentStrength = MaxStrength;
+            ThrowGranadeWithCooldown();
+            _CurrentStrength = 0;
+        }
+
+        PreviousButtons = inputs.GranadeButton;
+
     }
     private void ThrowGranadeWithCooldown()
     {
         _canThrowGranade = false;
-        _shotHandler.ThrowGranade();
+        _shotHandler.ThrowGranade(AimPoint, _CurrentStrength);
         _lifeTimer = TickTimer.CreateFromSeconds(Runner, _cooldowndGranade);
 
         StartCoroutine(ResetGranadeCooldown());

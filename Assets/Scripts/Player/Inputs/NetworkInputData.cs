@@ -8,10 +8,14 @@ public struct NetworkInputData : INetworkInput
     public NetworkBool isFirePressed;
     public NetworkBool isgranade;
 
+    public NetworkButtons GranadeButton;
+
+
     public NetworkButtons networkButtons;
 }
 
 enum MyButtons
 {
     Jump = 0,
+    Granade = 1
 }

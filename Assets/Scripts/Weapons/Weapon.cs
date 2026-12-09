@@ -40,21 +40,35 @@ public class Weapon : NetworkBehaviour
         if(!_WeaponInfo.UnlimitedAmmo) 
             _CurrentAmmunition--;
 
-        // Dirección precisa: de la punta del arma al mouse
-        Vector3 dir = aimPoint - _BulletSpawn.position;
-        dir.z = 0f;                                   // mantener la bala en el plano 2.5D
 
-        // Si el mouse está encima de la punta del arma, usa hacia donde mira el arma
-        if (dir.sqrMagnitude < 0.01f)
-            dir = _BulletSpawn.forward;
+        // Aimpoint esta para que el disparo sea preciso. Si aimpoint es zero, entonces es porque aimpoint esta muy cerca de player.
+        if(aimPoint != Vector3.zero) 
+        {
+            Debug.Log("True");
+            // Dirección precisa: de la punta del arma al mouse
+            Vector3 dir = aimPoint - _BulletSpawn.position;
+            dir.z = 0f;                                   
 
-        dir.Normalize();
+            // Si el mouse está encima de la punta del arma, usa hacia donde mira el arma
+            if (dir.sqrMagnitude < 0.01f)
+                dir = _BulletSpawn.forward;
 
-        // Dispersión opcional sobre la dirección ya apuntada
-        float angle = Random.Range(-_WeaponInfo.SpreadAngle, _WeaponInfo.SpreadAngle);
-        dir = Quaternion.AngleAxis(angle, Vector3.forward) * dir;
+            dir.Normalize();
 
-        Runner.Spawn(_WeaponInfo.BulletToSpawn, _BulletSpawn.position, Quaternion.LookRotation(dir));
+            // Dispersión opcional sobre la dirección ya apuntada
+            float angle = Random.Range(-_WeaponInfo.SpreadAngle, _WeaponInfo.SpreadAngle);
+            dir = Quaternion.AngleAxis(angle, Vector3.forward) * dir;
+
+            Runner.Spawn(_WeaponInfo.BulletToSpawn, _BulletSpawn.position, Quaternion.LookRotation(dir));
+            return;
+        }
+
+        Debug.Log("False");
+        float angle1 = Random.Range(-_WeaponInfo.SpreadAngle, _WeaponInfo.SpreadAngle);
+        Quaternion spreadRot = Quaternion.AngleAxis(angle1, Vector3.forward) * _BulletSpawn.rotation;
+
+        Runner.Spawn(_WeaponInfo.BulletToSpawn, _BulletSpawn.position, spreadRot);
+        
 
     }
 

@@ -40,7 +40,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 752083567422844721}
   - {fileID: 8501847260730326795}
   - {fileID: 5211610687377858752}
   - {fileID: 5615772804589866826}
@@ -157,6 +156,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _cooldowndGranade: 2
+  MaxStrength: 50
+  StrengthRate: 3
   aimPivot: {fileID: 5211610687377858752}
   _AimPoint: {x: 0, y: 0, z: 0}
 --- !u!114 &1915034255413264752
@@ -191,12 +192,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 438560f3c5ff1124d97058b4a1a957da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _bulletPrefab:
-    RawGuidValue: de6902587dbe2364f95155e1b4e49d71
   _granadePrefab:
     RawGuidValue: 8cdcbdfb13989a04f80b85ac917c4749
   _granadeSpawnTransform: {fileID: 752083567422844721}
-  _bulletSpawnTransform: {fileID: 0}
 --- !u!114 &7217516503664335985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,6 +235,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   DefaultWeapon: {fileID: 630522176411206841}
   SocketWeapon: {fileID: 3660235046522413055}
+  PlayerRadius: 5
 --- !u!1 &4191416119697092506
 GameObject:
   m_ObjectHideFlags: 0
@@ -313,13 +312,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6288086772932278102}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.99585015, y: 0.060553774, z: -0.048864115, w: -0.047202278}
-  m_LocalPosition: {x: -0.7, y: 0.28, z: -0.029139314}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.59191716, y: 0.338312, z: -0.4523245, w: 0.5749623}
+  m_LocalPosition: {x: -0.13, y: -0.097, z: -0.0007}
+  m_LocalScale: {x: 0.3936999, y: 0.39368743, z: 0.39370084}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7279091459066643146}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Father: {fileID: 4261114557946813560}
+  m_LocalEulerAnglesHint: {x: -22, y: 85.648, z: -96.809}
 --- !u!1 &6570191477807219845
 GameObject:
   m_ObjectHideFlags: 0
@@ -587,6 +586,9 @@ PrefabInstance:
     - {fileID: 5866666021909216657, guid: b682057c8a82f0c4d8f969b90056412c, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -1060870404014869287, guid: b682057c8a82f0c4d8f969b90056412c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 752083567422844721}
     - targetCorrespondingSourceObject: {fileID: -1060870404014869287, guid: b682057c8a82f0c4d8f969b90056412c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3660235046522413055}
