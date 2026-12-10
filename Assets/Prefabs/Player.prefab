@@ -86,7 +86,7 @@ MonoBehaviour:
   m_Script: {fileID: 1039544458, guid: e725a070cec140c4caffb81624c8c787, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Config: 3
+  Config: -1
   BroadRadius: 1.7320508
   Offset: {x: 0, y: 0, z: 0}
   GizmosColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
@@ -195,6 +195,7 @@ MonoBehaviour:
   _granadePrefab:
     RawGuidValue: 8cdcbdfb13989a04f80b85ac917c4749
   _granadeSpawnTransform: {fileID: 752083567422844721}
+  MaxGranade: 3
 --- !u!114 &7217516503664335985
 MonoBehaviour:
   m_ObjectHideFlags: 0

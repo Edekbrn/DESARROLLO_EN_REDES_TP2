@@ -8,6 +8,7 @@ public class LifePickUp : PickUpObject
 
     public override void OnGrab(NetworkPlayer Player)
     {
+        base.OnGrab(Player);
         var Life = Player.gameObject.GetComponent<LifeHandler>();
         if(Life.IsInMaxHealth()) return;
 

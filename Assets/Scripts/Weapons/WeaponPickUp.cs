@@ -10,6 +10,7 @@ public class WeaponPickUp : PickUpObject
 
     public override void OnGrab(NetworkPlayer Player)
     {
+        base.OnGrab(Player);
         var pwc = Player.gameObject.GetComponent<PlayerWeaponControl>();
         pwc.GetWeapon(_weapon);
         Runner.Despawn(Object);

@@ -25,6 +25,13 @@ public class GameManager : NetworkBehaviour
     [SerializeField] GameObject _spawns;
     readonly Dictionary<PlayerRef, NetworkObject> _playersInGame = new();
 
+    [Header("ObjectsToSpawn")]
+    [SerializeField] NetworkPrefabRef[] ObjectsThatCanSpawn;
+    [SerializeField] SpawnerObjects[] CurrentSpawners;
+
+    [SerializeField] float MaxTimeSpawnObject;
+    float _CurrentTimer;
+    [Networked] TickTimer SpawnTimer { get; set; }
 
     [Header("UI")]
     [SerializeField] Canvas _winImage;
@@ -34,14 +41,58 @@ public class GameManager : NetworkBehaviour
     int _MaxPlayerCount;
     int _CurrentPlayerCount;
 
+    NetworkBool _StartGame;
+
     private void Awake()
     {
         Instance = this;
     }
 
-    void Start()
+
+    public override void FixedUpdateNetwork()
     {
-        
+        if(!_StartGame) return;
+        if (!Object.HasStateAuthority) return;
+
+        if (SpawnTimer.Expired(Runner))
+        {
+            SpawnObject();
+            SpawnTimer = TickTimer.CreateFromSeconds(Runner, MaxTimeSpawnObject);
+        }
+
+    }
+
+    void SpawnObject()
+    {
+        // Elijo un numero al azar dentro de mi array de CurrentSpawners
+        int SpawnerToCheck = UnityEngine.Random.Range(0, CurrentSpawners.Length);
+        // Spawner es un script que comprueba si tiene un objeto ya spawneado
+        // Creo una referencia vacia y luego compruebo si fue rellenado.
+        SpawnerObjects SpawnerSelected = null;
+
+
+        for(int i = 0; i < CurrentSpawners.Length; i++)
+        {
+            // Si el spawner no tiene una referencia, entonces elijo ese spawner 
+            if(!CurrentSpawners[SpawnerToCheck].AlreadyHasObject())
+            {
+                SpawnerSelected = CurrentSpawners[SpawnerToCheck];
+                break;
+            }
+
+            // Cambio de spawner
+            SpawnerToCheck++;
+            if(SpawnerToCheck >= CurrentSpawners.Length) SpawnerToCheck = 0;
+        }
+
+        if(SpawnerSelected != null)
+        {
+            // Instanciar objeto
+            int ObjectToSelect = UnityEngine.Random.Range(0, ObjectsThatCanSpawn.Length);
+            SpawnerSelected.SpawnObject(ObjectsThatCanSpawn[ObjectToSelect]);
+        }
+            
+
     }
 
     public void PrepareGame(NetworkRunner runner, (GameRules, int)? Rules)
@@ -73,6 +124,8 @@ public class GameManager : NetworkBehaviour
             // Debug purposes
             SetGamemodeLives();
         }
+        _StartGame = true;
+        SpawnTimer = TickTimer.CreateFromSeconds(Runner, MaxTimeSpawnObject);
 
 
     }

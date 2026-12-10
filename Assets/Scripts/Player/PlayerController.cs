@@ -84,6 +84,8 @@ public class PlayerController : NetworkBehaviour
         } 
         */
 
+        // Granade
+        if(!_shotHandler.HasGranade()) return;
 
         bool holding  = inputs.GranadeButton.IsSet(MyButtons.Granade);
         bool released = inputs.GranadeButton.GetReleased(PreviousButtons).IsSet(MyButtons.Granade);

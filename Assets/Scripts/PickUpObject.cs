@@ -9,6 +9,8 @@ public class PickUpObject : NetworkBehaviour
     [SerializeField] float Radius;
     [SerializeField] LayerMask _PlayerLayer;
 
+    SpawnerObjects _MySpawner;
+
     void Update()
     {
         Collider[] hits = Physics.OverlapSphere(transform.position, Radius, _PlayerLayer);
@@ -19,10 +21,11 @@ public class PickUpObject : NetworkBehaviour
         }
     }
 
+    public void SetSpawner(SpawnerObjects so) => _MySpawner = so;
 
     public virtual void OnGrab(NetworkPlayer Player)
     {
-
+        if(_MySpawner != null) _MySpawner.DeleteRef();
         
     }
 }

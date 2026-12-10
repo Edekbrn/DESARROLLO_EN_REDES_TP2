@@ -8,20 +8,29 @@ using Fusion.Addons.Physics;
 public class ShotHandler : NetworkBehaviour
 {
     //[SerializeField] NetworkPrefabRef _bulletPrefab;
+    [Header("Granade")]
     [SerializeField] NetworkPrefabRef _granadePrefab;
 
     [SerializeField] Transform _granadeSpawnTransform;
+    [SerializeField] int MaxGranade;
+    int _CurrentGranade;
+
     //[SerializeField] Transform _bulletSpawnTransform;
 
     public event Action ThrowGranadeA = delegate { };
 
     public event Action OnShot = delegate { };
+
+
+    void OnEnable()
+    {
+        _CurrentGranade = MaxGranade;
+    }
+
     public void Fire()
     {
         if (!HasStateAuthority) return;
-
         //SpawnBullet();
-
         //RaycastBullet();
 
         OnShot();
@@ -33,15 +42,21 @@ public class ShotHandler : NetworkBehaviour
         granade(aimpoint, Strength);
         ThrowGranadeA();
     }
-    /*
-    void SpawnBullet()
+
+    public bool HasGranade() => _CurrentGranade > 0;
+    public bool HasMaxGranade() => _CurrentGranade == MaxGranade;
+
+    public void AddGranade(int NewGranades)
     {
-        Runner.Spawn(_bulletPrefab, _bulletSpawnTransform.position, _bulletSpawnTransform.rotation);
+        if(_CurrentGranade + NewGranades > MaxGranade) NewGranades = MaxGranade;
+
+        _CurrentGranade += NewGranades;
     }
-    */
+
 
     void granade(Vector3 aimpoint, float Strength)
     {
+        _CurrentGranade--;
 
         Vector3 dir = aimpoint - _granadeSpawnTransform.position;
         dir.z = 0f;
@@ -53,7 +68,12 @@ public class ShotHandler : NetworkBehaviour
         Granade.gameObject.GetComponent<NetworkRigidbody3D>().Rigidbody.AddForce(velocity, ForceMode.VelocityChange);
 
     }
-
+    /*
+    void SpawnBullet()
+    {
+        Runner.Spawn(_bulletPrefab, _bulletSpawnTransform.position, _bulletSpawnTransform.rotation);
+    }
+    
     void RaycastBullet()
     {
         Debug.DrawLine(transform.position, transform.position + transform.forward * 2, Color.green, 2f);
@@ -70,4 +90,5 @@ public class ShotHandler : NetworkBehaviour
 
         player.TakeDamage(25);
     }
+    */
 }

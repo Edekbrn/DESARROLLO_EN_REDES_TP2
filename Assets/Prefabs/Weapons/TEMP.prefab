@@ -74,7 +74,7 @@ GameObject:
   - component: {fileID: 601205559057578254}
   - component: {fileID: 2351720255498498890}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: TEMP
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
