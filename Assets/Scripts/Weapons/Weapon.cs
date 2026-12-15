@@ -13,7 +13,7 @@ public class Weapon : NetworkBehaviour
     public Vector3 HandEuler;
     public float Scale;      
 
-    int _CurrentAmmunition = 2;
+    int _CurrentAmmunition;
 
     float _CurrentTime;
 
@@ -73,6 +73,11 @@ public class Weapon : NetworkBehaviour
     }
 
     public bool AmmunitionIsOver() => _CurrentAmmunition <= 0;
+
+    public (int, int) GetAmmoAmmount()
+    {
+        return (_CurrentAmmunition, _WeaponInfo.MaxAmmunition);
+    }
 
 
 

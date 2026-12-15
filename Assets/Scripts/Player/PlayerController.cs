@@ -5,12 +5,12 @@ using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(NetworkCharacterControllerCustom))]
-[RequireComponent(typeof(ShotHandler))]
+[RequireComponent(typeof(PlayerWeaponControl))]
 [RequireComponent(typeof(LifeHandler))]
 public class PlayerController : NetworkBehaviour
 {
     NetworkCharacterControllerCustom _movementHandler;
-    ShotHandler _shotHandler;
+    //ShotHandler _shotHandler;
     PlayerWeaponControl _PlayerWeapon;
     private bool _canThrowGranade = true;
 
@@ -31,7 +31,7 @@ public class PlayerController : NetworkBehaviour
     {
         _movementHandler = GetComponent<NetworkCharacterControllerCustom>();
         _PlayerWeapon = GetComponent<PlayerWeaponControl>();
-        _shotHandler = GetComponent<ShotHandler>();
+        //_shotHandler = GetComponent<ShotHandler>();
 
         var lifeHandler = GetComponent<LifeHandler>();
 
@@ -85,7 +85,7 @@ public class PlayerController : NetworkBehaviour
         */
 
         // Granade
-        if(!_shotHandler.HasGranade()) return;
+        if(!_PlayerWeapon.HasGranade()) return;
 
         bool holding  = inputs.GranadeButton.IsSet(MyButtons.Granade);
         bool released = inputs.GranadeButton.GetReleased(PreviousButtons).IsSet(MyButtons.Granade);
@@ -106,7 +106,8 @@ public class PlayerController : NetworkBehaviour
     private void ThrowGranadeWithCooldown()
     {
         _canThrowGranade = false;
-        _shotHandler.ThrowGranade(AimPoint, _CurrentStrength);
+        //_shotHandler.ThrowGranade(AimPoint, _CurrentStrength);
+        _PlayerWeapon.ThrowGranade(AimPoint, _CurrentStrength);
         _lifeTimer = TickTimer.CreateFromSeconds(Runner, _cooldowndGranade);
 
         StartCoroutine(ResetGranadeCooldown());

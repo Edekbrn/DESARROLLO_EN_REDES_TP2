@@ -13,7 +13,9 @@ public class ShotHandler : NetworkBehaviour
 
     [SerializeField] Transform _granadeSpawnTransform;
     [SerializeField] int MaxGranade;
-    int _CurrentGranade;
+
+    [Networked, OnChangedRender(nameof(CurrentGranadeChange))]
+     int _CurrentGranade { get; set; }
 
     //[SerializeField] Transform _bulletSpawnTransform;
 
@@ -21,11 +23,16 @@ public class ShotHandler : NetworkBehaviour
 
     public event Action OnShot = delegate { };
 
+    AmmoUI test;
 
-    void OnEnable()
+
+
+    public override void Spawned()
     {
         _CurrentGranade = MaxGranade;
+        //test = AmmoUIHandler.Instance.CreateNewAmmoItem(this);
     }
+
 
     public void Fire()
     {
@@ -57,7 +64,6 @@ public class ShotHandler : NetworkBehaviour
     void granade(Vector3 aimpoint, float Strength)
     {
         _CurrentGranade--;
-
         Vector3 dir = aimpoint - _granadeSpawnTransform.position;
         dir.z = 0f;
         dir.Normalize();
@@ -68,6 +74,13 @@ public class ShotHandler : NetworkBehaviour
         Granade.gameObject.GetComponent<NetworkRigidbody3D>().Rigidbody.AddForce(velocity, ForceMode.VelocityChange);
 
     }
+    void CurrentGranadeChange()
+    {
+        test.SetGranades(_CurrentGranade);
+    }
+
+
+
     /*
     void SpawnBullet()
     {

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Damage: 10
   FireRate: 2
-  MaxAmmunition: 2
+  MaxAmmunition: 20
   SpreadAngle: 0
   UnlimitedAmmo: 0
   BulletToSpawn:

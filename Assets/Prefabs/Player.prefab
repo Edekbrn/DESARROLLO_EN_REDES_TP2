@@ -16,7 +16,6 @@ GameObject:
   - component: {fileID: 6147272763577156872}
   - component: {fileID: 8978342035082928251}
   - component: {fileID: 1915034255413264752}
-  - component: {fileID: 6952149344460653908}
   - component: {fileID: 7217516503664335985}
   - component: {fileID: 5587124991696316051}
   - component: {fileID: 8984375832722952939}
@@ -67,7 +66,6 @@ MonoBehaviour:
   - {fileID: 6147272763577156872}
   - {fileID: 8978342035082928251}
   - {fileID: 1915034255413264752}
-  - {fileID: 6952149344460653908}
   - {fileID: 7217516503664335985}
   - {fileID: 5587124991696316051}
   - {fileID: 8984375832722952939}
@@ -180,22 +178,6 @@ MonoBehaviour:
   rotationSpeed: 60
   turnAcceleration: 100
   airControl: 1
---- !u!114 &6952149344460653908
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2364133114245492326}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 438560f3c5ff1124d97058b4a1a957da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _granadePrefab:
-    RawGuidValue: 8cdcbdfb13989a04f80b85ac917c4749
-  _granadeSpawnTransform: {fileID: 752083567422844721}
-  MaxGranade: 3
 --- !u!114 &7217516503664335985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,6 +219,10 @@ MonoBehaviour:
   DefaultWeapon: {fileID: 630522176411206841}
   SocketWeapon: {fileID: 3660235046522413055}
   PlayerRadius: 5
+  _granadePrefab:
+    RawGuidValue: 8cdcbdfb13989a04f80b85ac917c4749
+  _granadeSpawnTransform: {fileID: 752083567422844721}
+  MaxGranade: 3
 --- !u!1 &4191416119697092506
 GameObject:
   m_ObjectHideFlags: 0
