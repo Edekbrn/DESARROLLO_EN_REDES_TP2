@@ -43,6 +43,23 @@ public class PlayerWeaponControl : NetworkBehaviour
     {
         _CurrentGranade = MaxGranade;
         _AmmoUI = AmmoUIHandler.Instance.CreateNewAmmoItem(this);
+
+        OnDespawn += OnDeath;
+
+        if(TryGetComponent<LifeHandler>(out LifeHandler component))
+        {
+            //component.OnDeadStateChanged += (b) =>
+            //{
+            //    enabled = !b;
+            //};
+
+            component.OnResurrect += () =>
+            {
+                OnDeath();
+            };
+        }
+
+
     }
 
     public void Shoot(Vector3 AimPoint)
@@ -53,7 +70,6 @@ public class PlayerWeaponControl : NetworkBehaviour
             _CurrentWeapon.Shoot(AimPoint);
             if(_CurrentWeapon.AmmunitionIsOver())
             {
-                Debug.Log("Despawn");
                 // Despawn Object.
                 Runner.Despawn(_CurrentWeapon.Object);
                 _CurrentWeapon = null;
@@ -108,6 +124,24 @@ public class PlayerWeaponControl : NetworkBehaviour
     public void OnAmmoInfoChange()
     {
         _AmmoUI.SetAmmoText(_AmmoInfo.Current, _AmmoInfo.Total, _AmmoInfo.IsInfinite);
+    }
+    
+
+    void OnDeath()
+    {
+        if(_CurrentWeapon != null)
+        {
+            // Despawn Object.
+            Runner.Despawn(_CurrentWeapon.Object);
+            _CurrentWeapon = null;
+            DefaultWeapon.gameObject.SetActive(true);
+
+            // Set UI
+            var NewInfo = _AmmoInfo;
+            NewInfo.IsInfinite = true;
+            _AmmoInfo = NewInfo;
+        }
+        _CurrentGranade = MaxGranade;
     }
 
     #region  Granade logic

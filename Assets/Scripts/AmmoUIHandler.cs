@@ -33,7 +33,7 @@ public class AmmoUIHandler : MonoBehaviour
         //2- Se agregue a la lista
         _AllUis.Add(newNickname);
 
-        //3- Suscribirse al evento de muerte del jugador para que cuando se ejecute, se destruya el nickname que le pertenece y se lo saque de la lista
+        //3- Suscribirse al evento de muerte del jugador
         owner.OnDespawn += () =>
         {
             //Destroy(newNickname.gameObject);

@@ -31,6 +31,7 @@ public class LifeHandler : NetworkBehaviour
     {
         _lifeBarItem = LifeBarHandler.Instance.CreateNewLifeBarItem(this);
 
+
         if (HasStateAuthority)
         {
             CurrentLife = MAX_LIFE;
@@ -98,6 +99,7 @@ public class LifeHandler : NetworkBehaviour
 
     IEnumerator Server_ResurrectCooldown()
     {
+
         yield return new WaitForSeconds(2);
         Server_Resurrect();
     }
@@ -155,7 +157,7 @@ public class LifeHandler : NetworkBehaviour
         {
             if (Runner.LocalPlayer != Object.InputAuthority)
             {
-                RPC_Win(Object.InputAuthority);
+                //RPC_Win(Object.InputAuthority);
             }
         }
 
@@ -182,6 +184,7 @@ public class LifeHandler : NetworkBehaviour
 
     public override void Despawned(NetworkRunner runner, bool hasState)
     {
+        Debug.Log("here111");
         OnDespawn();
     }
 }

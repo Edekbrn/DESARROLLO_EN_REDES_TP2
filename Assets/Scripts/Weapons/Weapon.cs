@@ -44,7 +44,6 @@ public class Weapon : NetworkBehaviour
         // Aimpoint esta para que el disparo sea preciso. Si aimpoint es zero, entonces es porque aimpoint esta muy cerca de player.
         if(aimPoint != Vector3.zero) 
         {
-            Debug.Log("True");
             // Dirección precisa: de la punta del arma al mouse
             Vector3 dir = aimPoint - _BulletSpawn.position;
             dir.z = 0f;                                   
@@ -63,7 +62,6 @@ public class Weapon : NetworkBehaviour
             return;
         }
 
-        Debug.Log("False");
         float angle1 = Random.Range(-_WeaponInfo.SpreadAngle, _WeaponInfo.SpreadAngle);
         Quaternion spreadRot = Quaternion.AngleAxis(angle1, Vector3.forward) * _BulletSpawn.rotation;
 
