@@ -3,10 +3,17 @@ using System.Collections.Generic;
 using Fusion;
 using UnityEngine;
 
+public enum SpawnerType
+{
+    Object,
+    Player
+    }
+
 public class SpawnerObjects : NetworkBehaviour
 {
     NetworkObject _CurrentObject;
 
+    public SpawnerType Spawntype;
 
     public bool AlreadyHasObject() => _CurrentObject != null;
     public void SpawnObject(NetworkPrefabRef obj)

@@ -50,8 +50,25 @@ public class PlayerController : NetworkBehaviour
     {
         if (!GetInput(out NetworkInputData inputs)) return;
 
+        // Debug
+        /*
+        if (Object.HasInputAuthority && !Object.HasStateAuthority)
+            Debug.Log($"tick {Runner.Tick} resim={Runner.IsResimulation} y={transform.position.y:F4} grounded={GetComponent<NetworkCharacterControllerCustom>().Grounded}");
+        if (Object.HasInputAuthority && !Object.HasStateAuthority && !Runner.IsResimulation)
+        {
+            var ps = gameObject.scene.GetPhysicsScene();
+            Vector3 o = transform.position + Vector3.up * 0.5f;
+
+            bool a = ps.Raycast(o, Vector3.down, out var h1, 2f);
+            Physics.SyncTransforms();
+            bool b = ps.Raycast(o, Vector3.down, out var h2, 2f);
+
+            Debug.Log($"antes: {(a ? h1.collider.name + " y=" + h1.point.y.ToString("F3") : "nada")} | despues de sync: {(b ? h2.collider.name + " y=" + h2.point.y.ToString("F3") : "nada")}");
+        }
+        */
         //Movimiento
         var direction = Vector3.forward * inputs.movementInput;
+        Physics.SyncTransforms();            
         _movementHandler.Move(direction);
 
         

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Fusion;
 using System;
+using System.Linq;
 
 
 public enum GameRules
@@ -18,16 +19,15 @@ public class GameManager : NetworkBehaviour
     public event Action OnPlayerDefeat = delegate { };
 
 
-    
-
-    [Header("Player Spawns")]
+    [Header("Scenario spawn")]
+    [SerializeField] NetworkObject[] _ScenariosPrefabs;
+    [SerializeField] NetworkTransform _PlaceToSpawn;
+    [Header("Player")]
     [SerializeField] NetworkPrefabRef _playerPrefab;
-    [SerializeField] GameObject _spawns;
     readonly Dictionary<PlayerRef, NetworkObject> _playersInGame = new();
 
     [Header("ObjectsToSpawn")]
     [SerializeField] NetworkPrefabRef[] ObjectsThatCanSpawn;
-    [SerializeField] SpawnerObjects[] CurrentSpawners;
 
     [SerializeField] float MaxTimeSpawnObject;
     float _CurrentTimer;
@@ -42,6 +42,10 @@ public class GameManager : NetworkBehaviour
     int _CurrentPlayerCount;
 
     NetworkBool _StartGame;
+
+    SpawnerObjects[] _ObjectSpawners;
+    SpawnerObjects[] _PlayerSpawners;
+
 
     private void Awake()
     {
@@ -62,44 +66,14 @@ public class GameManager : NetworkBehaviour
 
     }
 
-    void SpawnObject()
-    {
-        // Elijo un numero al azar dentro de mi array de CurrentSpawners
-        int SpawnerToCheck = UnityEngine.Random.Range(0, CurrentSpawners.Length);
-        // Spawner es un script que comprueba si tiene un objeto ya spawneado
-        // Creo una referencia vacia y luego compruebo si fue rellenado.
-        SpawnerObjects SpawnerSelected = null;
-
-
-        for(int i = 0; i < CurrentSpawners.Length; i++)
-        {
-            // Si el spawner no tiene una referencia, entonces elijo ese spawner 
-            if(!CurrentSpawners[SpawnerToCheck].AlreadyHasObject())
-            {
-                SpawnerSelected = CurrentSpawners[SpawnerToCheck];
-                break;
-            }
-
-            // Cambio de spawner
-            SpawnerToCheck++;
-            if(SpawnerToCheck >= CurrentSpawners.Length) SpawnerToCheck = 0;
-        }
-
-        if(SpawnerSelected != null)
-        {
-            // Instanciar objeto
-            int ObjectToSelect = UnityEngine.Random.Range(0, ObjectsThatCanSpawn.Length);
-            SpawnerSelected.SpawnObject(ObjectsThatCanSpawn[ObjectToSelect]);
-        }
-            
-
-    }
-
+    // When match is created, this gets executed from NetworkRunner
     public void PrepareGame(NetworkRunner runner, (GameRules, int)? Rules)
     {
         if (!runner.IsServer) return;
 
-    
+
+        ScenarioCreator(runner);
+
 
         // Spawn Players
         int i = 0;
@@ -130,6 +104,62 @@ public class GameManager : NetworkBehaviour
 
     }
 
+
+
+    void ScenarioCreator(NetworkRunner runner)
+    {
+        var prefab = _ScenariosPrefabs[UnityEngine.Random.Range(0, _ScenariosPrefabs.Length)];
+
+        if (!prefab.TryGetComponent<Scenario>(out var proto))
+        {
+            Debug.LogWarning("No scenario script", prefab);
+            return;
+        }
+
+        Vector3 pos = _PlaceToSpawn.transform.TransformPoint(proto.GetOffset);
+        var obj = runner.Spawn(prefab, pos, _PlaceToSpawn.transform.rotation);
+
+        var stage = obj.GetComponent<Scenario>();
+        _ObjectSpawners = stage.GetObjectSpawners;
+        _PlayerSpawners = stage.GetPlayerSpawners;
+        
+    }
+
+    void SpawnObject()
+    {
+        
+        // Elijo un numero al azar dentro de mi array de CurrentSpawners
+        int SpawnerToCheck = UnityEngine.Random.Range(0, _ObjectSpawners.Length);
+        // Spawner es un script que comprueba si tiene un objeto ya spawneado
+        // Creo una referencia vacia y luego compruebo si fue rellenado.
+        SpawnerObjects SpawnerSelected = null;
+
+
+        for(int i = 0; i < _ObjectSpawners.Length; i++)
+        {
+            // Si el spawner no tiene una referencia, entonces elijo ese spawner 
+            if(!_ObjectSpawners[SpawnerToCheck].AlreadyHasObject())
+            {
+                SpawnerSelected = _ObjectSpawners[SpawnerToCheck];
+                break;
+            }
+
+            // Cambio de spawner
+            SpawnerToCheck++;
+            if(SpawnerToCheck >= _ObjectSpawners.Length) SpawnerToCheck = 0;
+        }
+
+        if(SpawnerSelected != null)
+        {
+            // Instanciar objeto
+            int ObjectToSelect = UnityEngine.Random.Range(0, ObjectsThatCanSpawn.Length);
+            SpawnerSelected.SpawnObject(ObjectsThatCanSpawn[ObjectToSelect]);
+        }
+            
+
+    }
+
+
     public void SpawnAllPlayers(NetworkRunner runner)
     {
         if (!runner.IsServer) return;
@@ -144,9 +174,9 @@ public class GameManager : NetworkBehaviour
     {
         if (_playersInGame.ContainsKey(player)) return; // evita duplicados
 
-        //var point = spawnPoints[index % spawnPoints.Length];
-        //var obj = runner.Spawn(playerPrefab, point.position, point.rotation, inputAuthority: player);
-        var obj = runner.Spawn(_playerPrefab, _spawns.transform.position, _spawns.transform.rotation, inputAuthority: player);
+        var point = _PlayerSpawners[index % _PlayerSpawners.Length];
+        var obj = runner.Spawn(_playerPrefab, point.transform.position, point.transform.rotation, inputAuthority: player);
+        //var obj = runner.Spawn(_playerPrefab, _spawns.transform.position, _spawns.transform.rotation, inputAuthority: player);
         runner.SetPlayerObject(player, null);
         _playersInGame[player] = obj;
     }
