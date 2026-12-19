@@ -42,7 +42,11 @@ public class PlayerController : NetworkBehaviour
 
         lifeHandler.OnResurrect += () =>
         {
-            _movementHandler.Teleport(transform.position + Vector3.up * 2.5f);
+            var Pos = GameManager.Instance.GetRandomPlayerSpawn().transform.position;
+            if(Pos == null) Pos = transform.position;
+            //_movementHandler.Teleport(transform.position + Vector3.up * 2.5f);
+            _movementHandler.Teleport(Pos
+                 + Vector3.up * 2.5f);
         };
     }
 
@@ -71,20 +75,23 @@ public class PlayerController : NetworkBehaviour
         Physics.SyncTransforms();            
         _movementHandler.Move(direction);
 
+
+
+        //Disparo && HasStateAuthority
+        if (inputs.isFirePressed )
+        {
+            _PlayerWeapon.Shoot(AimPoint);
+        }
         
         AimPoint = inputs.MousePosition;
 
         
-                float dirX = AimPoint.x - aimPivot.position.x;
+        float dirX = AimPoint.x - aimPivot.position.x;
         if (Mathf.Abs(dirX) > 0.05f)
             transform.rotation = Quaternion.Euler(0f, dirX >= 0f ? 90f : -90f, 0f);
 
 
-        //Disparo
-        if (inputs.isFirePressed)
-        {
-            _PlayerWeapon.Shoot(AimPoint);
-        }
+
 
         //Salto
         if (inputs.networkButtons.IsSet(MyButtons.Jump))

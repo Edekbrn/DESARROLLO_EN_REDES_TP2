@@ -20,7 +20,7 @@ public class PlayerWeaponControl : NetworkBehaviour
     [SerializeField] Transform SocketWeapon;
     [SerializeField] float PlayerRadius;
 
-    [Networked, OnChangedRender(nameof(CurrentGranadeChange))]
+    //[Networked, OnChangedRender(nameof(CurrentGranadeChange))]
     Weapon _CurrentWeapon { get; set; }
 
 
@@ -46,6 +46,12 @@ public class PlayerWeaponControl : NetworkBehaviour
 
         OnDespawn += OnDeath;
 
+        var lifeHandler = GetComponent<LifeHandler>();
+
+        lifeHandler.OnDeadStateChanged += (b) =>
+        {
+            OnDespawn?.Invoke();
+        };
         if(TryGetComponent<LifeHandler>(out LifeHandler component))
         {
             //component.OnDeadStateChanged += (b) =>
@@ -67,7 +73,7 @@ public class PlayerWeaponControl : NetworkBehaviour
         if(AimpointIsCloseToPlayer(AimPoint)) AimPoint = Vector3.zero;
         if(_CurrentWeapon != null)
         {
-            _CurrentWeapon.Shoot(AimPoint);
+            _CurrentWeapon.Shoot(AimPoint, Runner);
             if(_CurrentWeapon.AmmunitionIsOver())
             {
                 // Despawn Object.
@@ -91,7 +97,7 @@ public class PlayerWeaponControl : NetworkBehaviour
             return;
         }
 
-        DefaultWeapon.Shoot(AimPoint);
+        DefaultWeapon.Shoot(AimPoint, Runner);
 
     }
 
@@ -120,6 +126,8 @@ public class PlayerWeaponControl : NetworkBehaviour
         _AmmoInfo = NewInfo;
 
     }
+
+    public bool CheckIfPlayerHasGun => _CurrentWeapon != null;
 
     public void OnAmmoInfoChange()
     {

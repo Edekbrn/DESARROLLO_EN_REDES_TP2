@@ -224,6 +224,12 @@ public class GameManager : NetworkBehaviour
     }
 
 
+    public GameObject GetRandomPlayerSpawn()
+    {
+        return _PlayerSpawners[UnityEngine.Random.Range(0, _ScenariosPrefabs.Length)].gameObject;
+
+    }
+
 
 
     // UIS

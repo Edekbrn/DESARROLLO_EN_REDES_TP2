@@ -20,7 +20,8 @@ public class SpawnerObjects : NetworkBehaviour
     {
         var Object = Runner.Spawn(obj, transform.position, transform.rotation, null, (runner, spawned) =>
         {
-            spawned.transform.SetParent(transform, true); 
+            //spawned.transform.SetParent(transform, true); 
+            spawned.GetComponent<PickUpObject>()._ParentId = Id;
         });
 
         _CurrentObject = Object;
