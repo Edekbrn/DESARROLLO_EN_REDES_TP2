@@ -34928,7 +34928,7 @@ MonoBehaviour:
   _playerPrefab:
     RawGuidValue: d3b6cc6d708dbdf40b908c0a13eb8a42
   ObjectsThatCanSpawn:
-  - RawGuidValue: 7662ee0043d9a6547b382761b2dc66bd
+  - RawGuidValue: e70e28894416c804a9db88cd95a18ac4
   MaxTimeSpawnObject: 2
   _winImage: {fileID: 783859687}
   _defeatImage: {fileID: 1124152986}

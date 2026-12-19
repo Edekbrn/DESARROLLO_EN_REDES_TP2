@@ -196,6 +196,7 @@ public class GameManager : NetworkBehaviour
         if (!Runner.IsServer) return;
 
         PlayerRef LastAlive = PlayerRef.None;
+        Debug.Log("Someone got eliminated");
 
         int PlayerAlives = 0;
         foreach(var t in _playersInGame)
@@ -206,6 +207,7 @@ public class GameManager : NetworkBehaviour
                 PlayerAlives++;
             }
         }
+        Debug.Log(PlayerAlives);
 
         if(PlayerAlives <= 1)
         {

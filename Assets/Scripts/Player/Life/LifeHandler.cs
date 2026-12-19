@@ -72,7 +72,8 @@ public class LifeHandler : NetworkBehaviour
                 NoLives = true;
                 GameManager.Instance.LivesMode_OnPlayerEliminated(Object.InputAuthority);
                 //Runner.Disconnect(Object.InputAuthority);
-                Runner.Despawn(Object);
+                //Runner.Despawn(Object);
+                gameObject.SetActive(false);
                 return;
             }
         }
@@ -122,7 +123,7 @@ public class LifeHandler : NetworkBehaviour
         _lifeBarItem.UpdateFillAmount(CurrentLife / (float)MAX_LIFE);
     }
 
-    
+    /*
     void EliminatePlayer()
     {
         if (!Object.HasInputAuthority)
@@ -181,10 +182,9 @@ public class LifeHandler : NetworkBehaviour
         }
     }
 
-
+*/
     public override void Despawned(NetworkRunner runner, bool hasState)
     {
-        Debug.Log("here111");
         OnDespawn();
     }
 }

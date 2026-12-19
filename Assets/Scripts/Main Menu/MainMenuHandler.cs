@@ -57,8 +57,12 @@ public class MainMenuHandler : MonoBehaviour
 
         _networkRunnerHandler.JoinLobby();
 
-        PlayerPrefs.SetString("Nickname", _nicknameField.text);
-        
+        string Username = _nicknameField.text.Trim();
+
+        if(string.IsNullOrEmpty(Username)) Username = "GenericPerson" + Random.Range(100, 999);
+
+        PlayerPrefs.SetString("Nickname", Username);
+        PlayerPrefs.Save();
         _statusText.text = "Joining Lobby...";
     }
 

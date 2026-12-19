@@ -64,7 +64,8 @@ public class NetworkRunnerHandler : MonoBehaviour, INetworkRunnerCallbacks
         {
             GameMode = gameMode,
             SessionName = sessionName,
-            Scene = SceneRef.FromIndex(sceneIndex)
+            Scene = SceneRef.FromIndex(sceneIndex),
+            PlayerCount = 4
         });
 
         if (!result.Ok) 

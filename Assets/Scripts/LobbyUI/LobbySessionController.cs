@@ -22,7 +22,7 @@ public class LobbySessionController : NetworkBehaviour, IPlayerLeft, IStateAutho
     // WHERE TO SPAWN
     [SerializeField] string _GameSceneName;
 
-    [Networked, OnChangedRender(nameof (OnPlayerDataChanged))]
+    [Networked,Capacity(4) ,OnChangedRender(nameof (OnPlayerDataChanged))]
     private NetworkDictionary<PlayerRef, LobbyPlayerData> _PlayerData => default;
     
     private UiLobbyPlayer[] _uiPlayerElements;
