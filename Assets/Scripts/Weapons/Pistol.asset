@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Pistol
   m_EditorClassIdentifier: 
   Damage: 10
-  FireRate: 0.1
+  FireRate: 1
   MaxAmmunition: 0
   SpreadAngle: 8
   UnlimitedAmmo: 1

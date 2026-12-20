@@ -379,7 +379,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 385427901872339649, guid: 3b427eb865f0fb8449497b4214e9a215, type: 3}
       propertyPath: m_Name
-      value: Rifle
+      value: Pistol
       objectReference: {fileID: 0}
     - target: {fileID: 385427901872339649, guid: 3b427eb865f0fb8449497b4214e9a215, type: 3}
       propertyPath: m_IsActive
@@ -387,27 +387,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2143825220113137574, guid: 3b427eb865f0fb8449497b4214e9a215, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.28930697
+      value: 0.3378816
       objectReference: {fileID: 0}
     - target: {fileID: 2143825220113137574, guid: 3b427eb865f0fb8449497b4214e9a215, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.28929678
+      value: 0.3378697
       objectReference: {fileID: 0}
     - target: {fileID: 2143825220113137574, guid: 3b427eb865f0fb8449497b4214e9a215, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.28930712
+      value: 0.33788177
       objectReference: {fileID: 0}
     - target: {fileID: 2143825220113137574, guid: 3b427eb865f0fb8449497b4214e9a215, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.004
+      value: 0.02442
       objectReference: {fileID: 0}
     - target: {fileID: 2143825220113137574, guid: 3b427eb865f0fb8449497b4214e9a215, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.016
+      value: 0.024313
       objectReference: {fileID: 0}
     - target: {fileID: 2143825220113137574, guid: 3b427eb865f0fb8449497b4214e9a215, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.024
+      value: -0.031127
       objectReference: {fileID: 0}
     - target: {fileID: 2143825220113137574, guid: 3b427eb865f0fb8449497b4214e9a215, type: 3}
       propertyPath: m_LocalRotation.w
