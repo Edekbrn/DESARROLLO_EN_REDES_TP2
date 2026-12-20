@@ -38,6 +38,7 @@ public class PlayerWeaponControl : NetworkBehaviour
     AmmoUI _AmmoUI;
 
     public event Action OnDespawn = delegate { };
+    public event Action OnGettingKill = delegate { };
 
     public override void Spawned()
     {

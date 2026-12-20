@@ -34,7 +34,7 @@ public class AmmoUIHandler : MonoBehaviour
         _AllUis.Add(newNickname);
 
         //3- Suscribirse al evento de muerte del jugador
-        owner.OnDespawn += () =>
+        owner.OnGettingKill += () =>
         {
             //Destroy(newNickname.gameObject);
             _AllUis.Remove(newNickname);

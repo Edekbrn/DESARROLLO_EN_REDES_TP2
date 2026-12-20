@@ -5,7 +5,7 @@ using TMPro;
 
 public class AmmoUI : MonoBehaviour
 {
-    private Transform _owner;
+    [SerializeField] private Transform _owner;
 
     private const float Y_OFFSET = 2.5f;
 
@@ -89,6 +89,7 @@ public class AmmoUI : MonoBehaviour
     
     public void UpdatePosition()
     {
+        Debug.Log("UPPD");
         transform.position = _owner.position + Vector3.up * Y_OFFSET;
     }
 }
