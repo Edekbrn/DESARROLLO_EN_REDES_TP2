@@ -18,7 +18,8 @@ public class PickUpObject : NetworkBehaviour
 
     void Update()
     {
-            if (!Object.HasStateAuthority) return;
+        if(Object == null) return;
+        if (!Object.HasStateAuthority) return;
 
         Collider[] hits = Physics.OverlapSphere(transform.position, Radius, _PlayerLayer);
 

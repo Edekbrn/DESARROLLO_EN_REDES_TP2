@@ -40,6 +40,8 @@ public class PlayerWeaponControl : NetworkBehaviour
     public event Action OnDespawn = delegate { };
     public event Action OnGettingKill = delegate { };
 
+    LifeHandler _MyLife;
+
     public override void Spawned()
     {
         _CurrentGranade = MaxGranade;
@@ -47,18 +49,20 @@ public class PlayerWeaponControl : NetworkBehaviour
 
         OnDespawn += OnDeath;
 
-        var lifeHandler = GetComponent<LifeHandler>();
+        _MyLife = GetComponent<LifeHandler>();
 
-        lifeHandler.OnDeadStateChanged += (b) =>
-        {
-            OnDespawn?.Invoke();
-        };
+        
+        
         if(TryGetComponent<LifeHandler>(out LifeHandler component))
         {
             //component.OnDeadStateChanged += (b) =>
             //{
             //    enabled = !b;
             //};
+            _MyLife.OnDeadStateChanged += (b) =>
+            {
+                OnDespawn?.Invoke();
+            };
 
             component.OnResurrect += () =>
             {
@@ -74,13 +78,12 @@ public class PlayerWeaponControl : NetworkBehaviour
         if(AimpointIsCloseToPlayer(AimPoint)) AimPoint = Vector3.zero;
         if(_CurrentWeapon != null)
         {
-            _CurrentWeapon.Shoot(AimPoint, Runner);
+            _CurrentWeapon.Shoot(AimPoint, Runner, _MyLife);
             if(_CurrentWeapon.AmmunitionIsOver())
             {
                 // Despawn Object.
-                Runner.Despawn(_CurrentWeapon.Object);
-                _CurrentWeapon = null;
-                DefaultWeapon.gameObject.SetActive(true);
+                    if (Object.HasStateAuthority) RPC_DiscardWeapon();
+                    else RPC_RequestDiscard();
 
                 // Set UI
                 var NewInfo = _AmmoInfo;
@@ -98,14 +101,18 @@ public class PlayerWeaponControl : NetworkBehaviour
             return;
         }
 
-        DefaultWeapon.Shoot(AimPoint, Runner);
+        DefaultWeapon.Shoot(AimPoint, Runner, _MyLife);
 
     }
 
     bool AimpointIsCloseToPlayer(Vector3 AimPoint) => Vector3.Distance(transform.position, AimPoint) < PlayerRadius;
 
-    public void GetWeapon(Weapon newWeapon)
+
+    // Player Weapon Control
+    public void GetWeapon(Weapon weaponTemplate)
     {
+        var newWeapon = Instantiate(weaponTemplate, SocketWeapon.transform);
+
         _CurrentWeapon = newWeapon;
         DefaultWeapon.gameObject.SetActive(false);
 
@@ -117,6 +124,8 @@ public class PlayerWeaponControl : NetworkBehaviour
         w.localScale = new Vector3(newWeapon.Scale, newWeapon.Scale, newWeapon.Scale);
 
         // Set UI
+        if (Object.HasStateAuthority)
+        {
         var am = _CurrentWeapon.GetAmmoAmmount();
         var NewInfo = _AmmoInfo;
 
@@ -125,6 +134,8 @@ public class PlayerWeaponControl : NetworkBehaviour
         NewInfo.IsInfinite = false;
         
         _AmmoInfo = NewInfo;
+        }
+
 
     }
 
@@ -134,6 +145,22 @@ public class PlayerWeaponControl : NetworkBehaviour
     {
         _AmmoUI.SetAmmoText(_AmmoInfo.Current, _AmmoInfo.Total, _AmmoInfo.IsInfinite);
     }
+
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    void RPC_RequestDiscard()
+    {
+        if (_CurrentWeapon != null) RPC_DiscardWeapon();
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    void RPC_DiscardWeapon()
+    {
+        if (_CurrentWeapon != null)
+            Destroy(_CurrentWeapon.gameObject);
+
+        _CurrentWeapon = null;
+        DefaultWeapon.gameObject.SetActive(true);
+    }
     
 
     void OnDeath()
@@ -141,9 +168,8 @@ public class PlayerWeaponControl : NetworkBehaviour
         if(_CurrentWeapon != null)
         {
             // Despawn Object.
-            Runner.Despawn(_CurrentWeapon.Object);
-            _CurrentWeapon = null;
-            DefaultWeapon.gameObject.SetActive(true);
+               if (Object.HasStateAuthority) RPC_DiscardWeapon();
+                else RPC_RequestDiscard();
 
             // Set UI
             var NewInfo = _AmmoInfo;

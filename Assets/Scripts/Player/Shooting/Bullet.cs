@@ -10,6 +10,8 @@ public class Bullet : NetworkBehaviour
     [SerializeField] byte _dmg = 25;
     TickTimer _lifeTimer = TickTimer.None;
 
+    LifeHandler _PlayerWhoSpawned;
+
     public override void Spawned()
     {
         GetComponent<NetworkRigidbody3D>().Rigidbody.AddForce(transform.forward * 50, ForceMode.VelocityChange);
@@ -32,12 +34,20 @@ public class Bullet : NetworkBehaviour
         Runner.Despawn(Object);
     }
 
+    public void SetStats(LifeHandler PlayerWhoSpawned, byte Damage)
+    {
+        _PlayerWhoSpawned = PlayerWhoSpawned;
+        _dmg = Damage;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (!Object || !HasStateAuthority) return;
 
         if (other.TryGetComponent(out LifeHandler player))
         {
+            
+            if(player == _PlayerWhoSpawned) return; // Evita que player se autodañe
             player.TakeDamage(_dmg);
         }
 

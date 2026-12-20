@@ -17,5 +17,4 @@ MonoBehaviour:
   MaxAmmunition: 1
   SpreadAngle: 0
   UnlimitedAmmo: 0
-  BulletToSpawn:
-    RawGuidValue: 4a1b2075be4dd264d95b5865731ccdc7
+  BulletToSpawn: {fileID: 1341208606567436955, guid: 4a1b2075be4dd264d95b5865731ccdc7, type: 3}

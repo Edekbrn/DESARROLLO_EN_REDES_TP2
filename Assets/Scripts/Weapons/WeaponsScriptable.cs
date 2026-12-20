@@ -12,7 +12,7 @@ public class WeaponsScriptable : ScriptableObject
     public int MaxAmmunition;
     public float SpreadAngle;
     public bool UnlimitedAmmo;
-    public NetworkPrefabRef BulletToSpawn;
+    public NetworkObject BulletToSpawn;
 
 
 }

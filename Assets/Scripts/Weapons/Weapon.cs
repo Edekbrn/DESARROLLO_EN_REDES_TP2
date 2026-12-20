@@ -31,7 +31,7 @@ public class Weapon : NetworkBehaviour
     }
 
     // Vector3 = controller.AimPoint 
-    public void Shoot(Vector3 aimPoint, NetworkRunner MyRunner)
+    public void Shoot(Vector3 aimPoint, NetworkRunner MyRunner, LifeHandler PlayerWhoSpawned)
     {
         if(_CurrentTime < _WeaponInfo.FireRate) return;
 
@@ -58,10 +58,17 @@ public class Weapon : NetworkBehaviour
             float angle = Random.Range(-_WeaponInfo.SpreadAngle, _WeaponInfo.SpreadAngle);
             dir = Quaternion.AngleAxis(angle, Vector3.forward) * dir;
 
-            //Debug.Log(_WeaponInfo.BulletToSpawn + " " + _BulletSpawn.position + " " + Quaternion.LookRotation(dir));
 
             if(MyRunner.IsServer)
-                MyRunner.Spawn(_WeaponInfo.BulletToSpawn, _BulletSpawn.position, Quaternion.LookRotation(dir));
+            {
+                PlayerRef owner = PlayerWhoSpawned.Object.InputAuthority;
+
+                MyRunner.Spawn(_WeaponInfo.BulletToSpawn, _BulletSpawn.position, Quaternion.LookRotation(dir),
+                    owner, 
+                    (runner, obj) => obj.GetComponent<Bullet>().SetStats(PlayerWhoSpawned, (byte)_WeaponInfo.Damage));
+            }
+                
+            
             return;
         }
 

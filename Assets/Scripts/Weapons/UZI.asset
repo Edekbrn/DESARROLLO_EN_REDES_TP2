@@ -12,10 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab9451da193b18941bb64a46de3a1353, type: 3}
   m_Name: UZI
   m_EditorClassIdentifier: 
-  Damage: 5
+  Damage: 10
   FireRate: 0.08
   MaxAmmunition: 20
   SpreadAngle: 1
   UnlimitedAmmo: 0
-  BulletToSpawn:
-    RawGuidValue: de6902587dbe2364f95155e1b4e49d71
+  BulletToSpawn: {fileID: 1341208606567436955, guid: de6902587dbe2364f95155e1b4e49d71, type: 3}

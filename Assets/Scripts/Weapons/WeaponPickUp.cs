@@ -21,10 +21,9 @@ public class WeaponPickUp : PickUpObject
         if(Runner == null) Debug.Log("Es null");
 
         base.OnGrab(Player);
-        //pwc.GetWeapon(_weapon);
         RPC_Equip(Player.Object);
         _IsUsed = true;
-        Runner.Despawn(Object);
+        StartCoroutine(DespawnLater());
 
     }
 
@@ -36,7 +35,9 @@ public class WeaponPickUp : PickUpObject
     IEnumerator DespawnLater()
     {
         yield return new WaitForSeconds(0.1f);   // deja llegar el RPC antes del despawn
-        Runner.Despawn(Object);
+        if (Object != null && Object.IsValid)
+            Runner.Despawn(Object);
+
     }
     
 }

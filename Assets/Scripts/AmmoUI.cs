@@ -89,7 +89,6 @@ public class AmmoUI : MonoBehaviour
     
     public void UpdatePosition()
     {
-        Debug.Log("UPPD");
         transform.position = _owner.position + Vector3.up * Y_OFFSET;
     }
 }
