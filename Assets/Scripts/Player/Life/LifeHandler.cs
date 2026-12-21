@@ -20,6 +20,7 @@ public class LifeHandler : NetworkBehaviour
     public event Action<bool> OnDeadStateChanged = delegate { };
     public event Action OnResurrect = delegate { };
     public event Action OnDespawn = delegate { };
+    public event Action OnDeath = delegate { };
 
 
     bool _HasLimitedLives;
@@ -74,12 +75,21 @@ public class LifeHandler : NetworkBehaviour
                 //Runner.Disconnect(Object.InputAuthority);
                 //Runner.Despawn(Object);
                 gameObject.SetActive(false);
+                OnDeath?.Invoke();
+                StartCoroutine(Death());
+                
                 return;
             }
         }
 
         IsDead = true;
         StartCoroutine(Server_ResurrectCooldown());
+    }
+
+    IEnumerator Death()
+    {
+        yield return new WaitForSeconds(1.1f);
+        Runner.Despawn(Object);
     }
 
     public void HealLife(byte Heal1)

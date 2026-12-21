@@ -215,4 +215,9 @@ public class PlayerWeaponControl : NetworkBehaviour
         _AmmoUI.SetGranades(_CurrentGranade);
     }
     #endregion
+
+    public override void Despawned(NetworkRunner runner, bool hasState)
+    {
+        OnGettingKill();
+    }
 }

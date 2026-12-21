@@ -206,10 +206,12 @@ public class GameManager : NetworkBehaviour
         }
         //Debug.Log(PlayerAlives);
 
+
+
         if(PlayerAlives <= 1)
             RPC_ShowResult(LastAlive);
-        else // Activar canvas de eliminado
-            RPC_ShowEliminated(player);
+         // Activar canvas de eliminado
+        RPC_ShowEliminated(player);
         
     }
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
@@ -217,6 +219,7 @@ public class GameManager : NetworkBehaviour
     {
         if (eliminated != Runner.LocalPlayer) return;
         _eliminatedCanvas.gameObject.SetActive(true);
+        
     }
 
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
@@ -226,6 +229,12 @@ public class GameManager : NetworkBehaviour
 
         _winImage.gameObject.SetActive(isWinner);
         _defeatImage.gameObject.SetActive(!isWinner);
+        
+        //if (winner != PlayerRef.None && Runner.TryGetPlayerObject(winner, out NetworkObject winnerObj))
+        //{
+        //    var controller = winnerObj.GetComponent<PlayerController>();   
+        //    if (controller != null) controller.enabled = false;
+        //}
     }
 
 

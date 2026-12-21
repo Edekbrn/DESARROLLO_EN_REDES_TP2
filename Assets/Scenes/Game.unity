@@ -34989,6 +34989,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _ScenariosPrefabs:
   - {fileID: 7844426043825025138, guid: a30210f06f9ea1b47b8f8516b770e700, type: 3}
+  - {fileID: 7844426043825025138, guid: 9fedcf3dc2bd78345aa859f40db54509, type: 3}
+  - {fileID: 1721302941552587870, guid: 79ef947faee887b40979531f8fce914c, type: 3}
+  - {fileID: 7844426043825025138, guid: 4617d05740d02e045b6ee035ddf4fa9e, type: 3}
   _PlaceToSpawn: {fileID: 1214503778}
   _playerPrefab:
     RawGuidValue: d3b6cc6d708dbdf40b908c0a13eb8a42
