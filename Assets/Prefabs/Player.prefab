@@ -154,8 +154,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _cooldowndGranade: 2
-  MaxStrength: 50
-  StrengthRate: 3
+  MaxStrength: 70
+  StrengthRate: 10
   aimPivot: {fileID: 5211610687377858752}
   _AimPoint: {x: 0, y: 0, z: 0}
 --- !u!114 &1915034255413264752

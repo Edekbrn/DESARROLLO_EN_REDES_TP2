@@ -39,9 +39,6 @@ public class GameManager : NetworkBehaviour
     [SerializeField] Canvas _eliminatedCanvas;
 
 
-    int _MaxPlayerCount;
-    int _CurrentPlayerCount;
-
     NetworkBool _StartGame;
 
     SpawnerObjects[] _ObjectSpawners;

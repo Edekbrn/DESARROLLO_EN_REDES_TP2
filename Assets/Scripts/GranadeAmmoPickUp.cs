@@ -9,7 +9,7 @@ public class GranadeAmmoPickUp : PickUpObject
     public override void OnGrab(NetworkPlayer Player)
     {
         base.OnGrab(Player);
-        var Ammo = Player.gameObject.GetComponent<ShotHandler>();
+        var Ammo = Player.gameObject.GetComponent<PlayerWeaponControl>();
         if(Ammo.HasMaxGranade()) return;
 
         Ammo.AddGranade(GranadeAmmount);

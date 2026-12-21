@@ -89,7 +89,7 @@ Transform:
   m_GameObject: {fileID: 6557618962331628625}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.66, y: 0.35, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -163,7 +163,7 @@ Transform:
   m_GameObject: {fileID: 6707340653894449332}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.37687, y: -0.16446, z: 0.000000014982}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.8043, y: 1.8043, z: 1.8043}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -186,8 +186,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _WeaponInfo: {fileID: 11400000, guid: f7c3aa7589c562e42a8b06cd2314c910, type: 2}
   _BulletSpawn: {fileID: 5772672593322625482}
-  HandPosition: {x: 0.004, y: 0.016, z: -0.024}
-  HandEuler: {x: -55.001, y: -14.066, z: -168.06}
+  HandPosition: {x: 0.058, y: 0.043, z: -0.047}
+  HandEuler: {x: -46, y: -19, z: 195}
   Scale: 0.289307
 --- !u!114 &8063754157944509926
 MonoBehaviour:
