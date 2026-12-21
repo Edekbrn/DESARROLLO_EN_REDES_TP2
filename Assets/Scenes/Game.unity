@@ -35126,13 +35126,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _ScenariosPrefabs:
-  - {fileID: 7844426043825025138, guid: 9fedcf3dc2bd78345aa859f40db54509, type: 3}
   - {fileID: 1721302941552587870, guid: 79ef947faee887b40979531f8fce914c, type: 3}
   _PlaceToSpawn: {fileID: 1214503778}
   _playerPrefab:
     RawGuidValue: d3b6cc6d708dbdf40b908c0a13eb8a42
   ObjectsThatCanSpawn:
   - RawGuidValue: ac0a7040934e83843b7f0fef738f3fbb
+  - RawGuidValue: e70e28894416c804a9db88cd95a18ac4
+  - RawGuidValue: 2a447b1f5e9d9b2438a3e65ef3343101
+  - RawGuidValue: 56656acf2c33f7346b2a9717da49f0c4
+  - RawGuidValue: f03f62c9a3eda1a4e874b9bab10caf68
+  - RawGuidValue: 82cbc6d6459740946908ad46927f1a7f
+  - RawGuidValue: 7662ee0043d9a6547b382761b2dc66bd
   MaxTimeSpawnObject: 2
   _winImage: {fileID: 783859687}
   _defeatImage: {fileID: 1124152986}

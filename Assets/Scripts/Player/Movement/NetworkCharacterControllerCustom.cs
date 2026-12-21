@@ -12,6 +12,14 @@ public class NetworkCharacterControllerCustom : NetworkCharacterController
     [Tooltip("Aceleración al invertir la dirección (más alta = giro más seco)")]
     public float turnAcceleration = 100f;
     [Range(0f, 1f)] public float airControl = 0.5f;
+
+    float _laneZ;
+
+    public override void Spawned()
+    {
+        base.Spawned();
+        _laneZ = transform.position.z;   
+    }
     public override void Move(Vector3 direction)
     {
         var deltaTime = Runner.DeltaTime;
@@ -42,14 +50,13 @@ public class NetworkCharacterControllerCustom : NetworkCharacterController
         velocity.x = Mathf.MoveTowards(vx, target, rate * deltaTime);
         velocity.z = 0f;
 
-        // Rotación suave
-        //if (!Mathf.Approximately(input, 0f))
-        //{
-        //    var targetRot = Quaternion.Euler(0f, input > 0f ? 90f : -90f, 0f);
-        //    transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, rotationSpeed * deltaTime);
-        //}
-
         Controller.Move(velocity * deltaTime);
+
+        // Bloquear Cualquier movimiento a Z
+        float zError = _laneZ - transform.position.z;
+        if (Mathf.Abs(zError) > 0.0001f)
+            Controller.Move(new Vector3(0f, 0f, zError));
+
 
         // Velocidad real tras colisiones: si chocas con una pared, vuelve a 0 sola
         Velocity = (transform.position - previousPos) * Runner.TickRate;
