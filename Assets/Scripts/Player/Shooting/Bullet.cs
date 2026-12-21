@@ -8,9 +8,14 @@ using UnityEngine;
 public class Bullet : NetworkBehaviour
 {
     [SerializeField] byte _dmg = 25;
+    
+    [SerializeField] MeshRenderer _Mesh;
+    
     TickTimer _lifeTimer = TickTimer.None;
 
     LifeHandler _PlayerWhoSpawned;
+    bool _DisableCollision;
+    
 
     public override void Spawned()
     {
@@ -31,7 +36,19 @@ public class Bullet : NetworkBehaviour
 
     void DespawnObject()
     {
+        //Runner.Despawn(Object);
+        _DisableCollision = true;
+        StartCoroutine(Dissapear());
+    }
+
+    IEnumerator Dissapear()
+    {
+        _Mesh.enabled = false;
+        GetComponent<Collider>().enabled = false;
+
+        yield return new WaitForSeconds(0.6f);
         Runner.Despawn(Object);
+
     }
 
     public void SetStats(LifeHandler PlayerWhoSpawned, byte Damage)
@@ -42,7 +59,7 @@ public class Bullet : NetworkBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!Object || !HasStateAuthority) return;
+        if (!Object || !HasStateAuthority || _DisableCollision) return;
 
         if (other.TryGetComponent(out LifeHandler player))
         {

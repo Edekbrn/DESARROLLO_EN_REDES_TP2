@@ -13,6 +13,8 @@ public class Granade : NetworkBehaviour
     [SerializeField] int _cooldownDestroy = 4;
     [SerializeField] byte Fuerza = 40;
     [SerializeField] Collider _explosionColl;
+    [SerializeField] MeshRenderer _mesh;
+    [SerializeField] GameObject _Particle;
 
 
     public event Action ThrowGranadeA = delegate { };
@@ -24,8 +26,6 @@ public class Granade : NetworkBehaviour
     public override void Spawned()
     {
         Vector3 fuerzaCombinada = (-transform.forward + Vector3.up).normalized * Fuerza;
-        //GetComponent<NetworkRigidbody3D>().Rigidbody.AddForce(fuerzaCombinada, ForceMode.VelocityChange);
-        // GetComponent<NetworkRigidbody3D>().Rigidbody.AddForce(Vector3.up * Fuerza, ForceMode.VelocityChange);
 
         if (HasStateAuthority)
         {
@@ -56,14 +56,24 @@ public class Granade : NetworkBehaviour
 
     void DespawnObject()
     {
+        _Particle.SetActive(true);
+        _mesh.enabled = false;
+        _explosionColl.enabled = false;
+        StartCoroutine(dissapear());
+    }
+
+    IEnumerator dissapear()
+    {
+        yield return new WaitForSeconds(2);
         Runner.Despawn(Object);
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (!Object || !HasStateAuthority) return;
+        if(!_explosionColl.enabled) return;
 
-        if (other.TryGetComponent(out LifeHandler player)|| _explosionColl.enabled==true)
+        if (other.TryGetComponent(out LifeHandler player))
         {
 
             player.TakeDamage(_dmg);
@@ -74,7 +84,7 @@ public class Granade : NetworkBehaviour
     void explosion()
     {
         ThrowGranadeA();
-        _explosionColl.enabled = false;
         DespawnObject();
+
     }
 }

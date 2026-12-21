@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.44657898, g: 0.4964133, b: 0.5748178, a: 1}
+  m_IndirectSpecularColor: {r: 0.44657874, g: 0.49641275, b: 0.5748171, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -210,6 +210,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2508248355970324714, guid: d3c53d60d6a2ece409622c29008d4ab5, type: 3}
+      propertyPath: m_text
+      value: ">>PHANTOMSHOT<<\n-- Intengrantes grupo --\nstruct group_info init_gruops
+        = { .usage = ATOMIC_INT(3)}\n\tstuct group_info\n\t--Intengrantes--\n\t\tBaran
+        Eduardo(1)\n\t\tBarsellini Gianfranco 2)\n\t\tCabrera Matias(3)\nif(!group_info)\n\treturn
+        NULL;"
+      objectReference: {fileID: 0}
     - target: {fileID: 5667947695160794066, guid: d3c53d60d6a2ece409622c29008d4ab5, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0.66400003
