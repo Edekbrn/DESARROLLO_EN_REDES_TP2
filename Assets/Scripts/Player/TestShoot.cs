@@ -16,12 +16,15 @@ public class PlayerAim : NetworkBehaviour
     Vector3 smoothedAim;
     bool initialized;
     int aimLayer;
+    bool _EnableAim = true;
 
     void Reset() => animator = GetComponent<Animator>();
-    void Awake() => aimLayer = animator.GetLayerIndex("Aim"); 
+    void Awake() => aimLayer = animator.GetLayerIndex("Aim");
+
 
     void OnAnimatorIK(int layerIndex)
     {
+        if(!_EnableAim) return;
         if (layerIndex != aimLayer) return;  
         if (controller == null || !controller.Object || !controller.Object.IsValid) return;
 
@@ -31,5 +34,14 @@ public class PlayerAim : NetworkBehaviour
 
         animator.SetLookAtWeight(1f, bodyWeight, headWeight, 0f, 0.5f);
         animator.SetLookAtPosition(smoothedAim);
+    }
+
+    public void SetBodyWeightState(bool isEnable)
+    {
+        _EnableAim = !isEnable;
+        if(_EnableAim)
+            animator.SetLookAtWeight(1f);
+        else animator.SetLookAtWeight(0f);
+
     }
 }
